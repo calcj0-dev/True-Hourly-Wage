@@ -46,7 +46,8 @@ export type Config = {
   meltColors: Record<MeltKey, string>;
   purchases: { id: string; priceYen: number }[];
   myPurchaseDefaultYen: number;
-  share: { defaultMode: 'pct' | 'amt'; image: { width: number; height: number }; siteUrlEnv: string };
+  /** siteUrl：作品の URL（U4。2026-12-13 決定）。環境変数 VITE_SITE_URL があればそちらが先 */
+  share: { defaultMode: 'pct' | 'amt'; image: { width: number; height: number }; siteUrl: string; siteUrlEnv: string };
   links: {
     portal: string;
     series: { baka135: string; utm: string };
@@ -218,6 +219,8 @@ export function validateData(d: DataSet): string[] {
     if (typeof portal !== 'string' || !portal.startsWith('https://') || !portal.includes('{from}')) err('config.links.portal: https で始まり {from} を含むこと');
     if (typeof c.links?.series?.baka135 !== 'string') err('config.links.series.baka135: 文字でない（未定なら空）');
     if (typeof c.links?.affiliate?.url !== 'string') err('config.links.affiliate.url: 文字でない（未定なら空）');
+    const su = c.share?.siteUrl;
+    if (typeof su !== 'string' || (su.trim() !== '' && !su.startsWith('https://'))) err('config.share.siteUrl: https で始まること（未定なら空）');
   }
 
   // --- i18n/ja.json ---
@@ -260,9 +263,10 @@ export function seriesUrl(from: 'top' | 'next', c: Config = data.config): string
   return base + c.links.series.utm.replace('{from}', from);
 }
 
-/** 作品の URL（環境変数 VITE_SITE_URL）。未設定なら今のページの URL */
-export function siteUrl(): string {
+/** 作品の URL。環境変数 VITE_SITE_URL → config.json の share.siteUrl → 今のページの URL の順 */
+export function siteUrl(c: Config = data.config): string {
   const v = (import.meta.env.VITE_SITE_URL as string | undefined)?.trim();
   if (v) return v;
+  if (c.share.siteUrl.trim()) return c.share.siteUrl.trim();
   return typeof location === 'undefined' ? '' : location.origin + location.pathname;
 }

@@ -10,12 +10,16 @@ const ja = JSON.parse(readFileSync(new URL('./src/data/i18n/ja.json', import.met
   top: { h1: string };
 };
 
+const config = JSON.parse(readFileSync(new URL('./src/data/config.json', import.meta.url), 'utf-8')) as {
+  share: { siteUrl: string };
+};
+
 const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export default defineConfig(({ mode }) => {
-  // 作品の URL（U4 で決まったら Vercel の環境変数 VITE_SITE_URL に入れる）。末尾は / にそろえる
+  // 作品の URL。環境変数 VITE_SITE_URL があればそれ、なければ config.json の share.siteUrl（U4 で決定）。末尾は / にそろえる
   const env = loadEnv(mode, process.cwd(), 'VITE_');
-  const raw = (env.VITE_SITE_URL ?? '').trim();
+  const raw = (env.VITE_SITE_URL ?? '').trim() || config.share.siteUrl.trim();
   const site = raw ? raw.replace(/\/?$/, '/') : '';
 
   return {

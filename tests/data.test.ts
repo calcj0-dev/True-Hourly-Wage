@@ -1,6 +1,6 @@
 // JSON の検査（設計書 3章。T-06 の一部。残りは #5 で足す）
 import { describe, expect, it } from 'vitest';
-import { data, portalUrl, seriesUrl, validateData, type DataSet } from '../src/data';
+import { data, portalUrl, seriesUrl, siteUrl, validateData, type DataSet } from '../src/data';
 
 /** 壊すための写し */
 const copy = (): DataSet => structuredClone(data);
@@ -71,6 +71,20 @@ describe('データの検査', () => {
     const d = copy();
     delete (d.ja.top as Record<string, unknown>).h1;
     expect(validateData(d).join()).toMatch(/top\.h1/);
+  });
+});
+
+describe('作品の URL（OGP・シェア）', () => {
+  it('config.json の URL を使う', () => {
+    expect(siteUrl()).toBe('https://true-hourly-wage.vercel.app/');
+  });
+
+  it('https でないと NG、空なら OK', () => {
+    const d = copy();
+    d.config.share.siteUrl = 'http://example.com/';
+    expect(validateData(d).join()).toMatch(/siteUrl/);
+    d.config.share.siteUrl = '';
+    expect(validateData(d)).toEqual([]);
   });
 });
 

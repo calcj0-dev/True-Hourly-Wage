@@ -27,7 +27,7 @@
     { "id": "phone", "priceYen": 150000 }, { "id": "abroad", "priceYen": 300000 }
   ],
   "myPurchaseDefaultYen": 30000,
-  "share": { "defaultMode": "pct", "image": { "width": 1200, "height": 630 }, "siteUrlEnv": "VITE_SITE_URL" },
+  "share": { "defaultMode": "pct", "image": { "width": 1200, "height": 630 }, "siteUrl": "https://true-hourly-wage.vercel.app/", "siteUrlEnv": "VITE_SITE_URL" },
   "links": {
     "portal": "https://app-lab-rust.vercel.app/?utm_source=true-hourly-wage&utm_medium=referral&utm_campaign={from}",
     "series": { "baka135": "", "utm": "?utm_source=true-hourly-wage&utm_medium=referral&utm_campaign=series_{from}" },
