@@ -21,7 +21,8 @@ export function createCompare(config: Config, occupations: Occupations | null) {
 
   const compare = occupations
     ? h('div', { className: 'cmp-wrap' }, [
-        h('p', { className: 'note', text: t('compare.note') }),
+        // 「職種は『くわしく』で選べます。」は、選べる職種が2つ以上のときだけ（オーナー決定 2026-12-13）
+        h('p', { className: 'note', text: occupations.items.length > 1 ? `${t('compare.note')}${t('compare.noteOcc')}` : t('compare.note') }),
         h('div', { className: 'cmp' }, rows.map((r) => r.row)),
         // 出典は統計の数字のすぐ下（D9 ①）
         h('p', { className: 'note src', text: t('compare.source', { label: occupations.source.label }) }),

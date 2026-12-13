@@ -109,7 +109,8 @@ export function createInputs(o: InputsOptions): InputsView {
 
   function occupationField(): HTMLElement | null {
     const items = o.occupations?.items ?? [];
-    if (items.length === 0) return null;
+    // 選べる職種が1つだけ（全体平均だけ）のあいだは出さない（オーナー決定 2026-12-13）
+    if (items.length < 2) return null;
     select = h(
       'select',
       { attrs: { id: 'in-occupation' } },
