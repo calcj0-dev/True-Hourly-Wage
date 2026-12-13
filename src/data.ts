@@ -124,6 +124,8 @@ const REQUIRED_TEXT = [
   'top.lead',
   'top.portal',
   'footer.disclaimer',
+  'footer.pr',
+  'footer.privacy',
   'footer.sources',
 ];
 

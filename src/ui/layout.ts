@@ -1,7 +1,7 @@
 // ページの枠（設計書 1.1 の 1・2・9）：シリーズの帯、上の帯、下の帯。
 // 入力と結果（#3）、換算・比較など（#4）、シェア（#5）は main の中に足していく
 
-import { portalUrl, seriesUrl } from '../data';
+import { data, portalUrl, seriesUrl, type Config } from '../data';
 import { t } from '../i18n';
 import { formatVersion } from '../version';
 import { externalLink, h } from './dom';
@@ -28,11 +28,20 @@ export function topBand(content?: HTMLElement): HTMLElement {
   ]);
 }
 
+/**
+ * 免責の文（D9 ③・5.6）。「このページには広告（PR）を含みます。」は、紹介リンクを出すとき（リンク先があるとき）だけ入れる
+ * （オーナー決定 2026-12-13）
+ */
+export function disclaimerText(c: Config = data.config): string {
+  const pr = c.links.affiliate.url.trim() ? t('footer.pr') : '';
+  return `${t('footer.disclaimer')}${pr}${t('footer.privacy')}`;
+}
+
 /** 下の帯（D9 ③④・C1・C2）。免責、出典、まとめサイトへのリンク、バージョン */
 export function footerBand(): HTMLElement {
   return h('footer', { className: 'band foot' }, [
     h('div', { className: 'wrap' }, [
-      h('p', { className: 'note', text: t('footer.disclaimer') }),
+      h('p', { className: 'note', text: disclaimerText() }),
       h('p', { className: 'note', text: t('footer.sources') }),
       h('div', { className: 'bar' }, [
         externalLink(t('top.portal'), portalUrl('footer')),
