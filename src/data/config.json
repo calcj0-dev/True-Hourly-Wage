@@ -1,0 +1,37 @@
+{
+  "version_note": "バージョンは package.json の1か所だけ",
+  "inputs": {
+    "grossMan": { "min": 50, "max": 5000, "default": 500, "step": 10 },
+    "overtimeMonth": { "min": 0, "max": 200, "default": 20, "step": 5 },
+    "commuteMinOneway": { "min": 0, "max": 240, "default": 45, "step": 5 },
+    "includeCommute": { "default": true },
+    "hoursPerDay": { "min": 1, "max": 16, "default": 8, "step": 0.5 },
+    "holidays": { "min": 0, "max": 300, "default": 120, "step": 5 },
+    "workCostMonth": { "min": 0, "max": 1000000, "default": 0, "step": 5000 },
+    "extraMinDay": { "min": 0, "max": 600, "default": 0, "step": 10 },
+    "over40": { "default": false },
+    "netMan": { "min": 0, "max": 5000, "default": null, "step": 10 },
+    "stepRepeat": { "delayMs": 400, "intervalMs": 90 }
+  },
+  "tiers": [
+    { "id": "fresh", "maxDrop": 20, "color": "#16b89a" },
+    { "id": "melting", "maxDrop": 40, "color": "#2f6bff" },
+    { "id": "half", "maxDrop": 60, "color": "#ff5d8f" },
+    { "id": "liquid", "maxDrop": null, "color": "#e8392f" }
+  ],
+  "meltOrder": ["tax", "cost", "overtime", "commute", "extra"],
+  "meltColors": { "tax": "#9aa3ad", "cost": "#8a5cf6", "overtime": "#ffb020", "commute": "#e8392f", "extra": "#2f6bff" },
+  "purchases": [
+    { "id": "coffee", "priceYen": 150 }, { "id": "lunch", "priceYen": 1000 }, { "id": "nomikai", "priceYen": 5000 },
+    { "id": "console", "priceYen": 50000 }, { "id": "trip", "priceYen": 60000 }, { "id": "rent", "priceYen": 80000 },
+    { "id": "phone", "priceYen": 150000 }, { "id": "abroad", "priceYen": 300000 }
+  ],
+  "myPurchaseDefaultYen": 30000,
+  "share": { "defaultMode": "pct", "image": { "width": 1200, "height": 630 }, "siteUrlEnv": "VITE_SITE_URL" },
+  "links": {
+    "portal": "https://app-lab-rust.vercel.app/?utm_source=true-hourly-wage&utm_medium=referral&utm_campaign={from}",
+    "series": { "baka135": "", "utm": "?utm_source=true-hourly-wage&utm_medium=referral&utm_campaign=series_{from}" },
+    "affiliate": { "url": "", "provider": "未定（大手の転職エージェント。ASP の審査後）", "pr": true }
+  },
+  "analytics": { "vercel": true, "ga4": false }
+}

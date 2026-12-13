@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<!-- OGP の画像（public/og-default.png）を作るページ。使い方は tools/og/README.md -->
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@800&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #fff0f5; font-family: 'Zen Maru Gothic', sans-serif; color: #151515; position: relative; }
+  .circle { position: absolute; right: 30px; top: 70px; width: 460px; height: 460px; border-radius: 50%; background: #ffe1ea; }
+  .ice { position: absolute; right: 95px; top: 64px; height: 470px; }
+  .txt { position: absolute; left: 76px; top: 130px; width: 740px; }
+  .series { display: inline-block; font-weight: 700; font-size: 26px; color: #ff5d8f; margin-bottom: 18px; }
+  h1 { white-space: nowrap; font-weight: 900; font-size: 72px; line-height: 1.1; margin: 0 0 26px; letter-spacing: -0.01em; }
+  p { white-space: pre-line; font-weight: 700; font-size: 38px; line-height: 1.5; margin: 0; color: #3a3f46; }
+  .band { position: absolute; left: 0; right: 0; bottom: 0; height: 60px; background: #ff5d8f; }
+</style>
+</head>
+<body>
+  <div class="circle"></div>
+  <div class="txt">
+    <span class="series" id="series"></span>
+    <h1 id="h1"></h1>
+    <p id="lead"></p>
+  </div>
+  <img class="ice" id="ice" alt="" />
+  <div class="band"></div>
+  <script type="module">
+    import ja from '../../src/data/i18n/ja.json';
+    import config from '../../src/data/config.json';
+    import { iceImageSvg } from '../../src/ui/ice.ts';
+    document.getElementById('series').textContent = ja.series.name;
+    document.getElementById('h1').textContent = ja.top.h1;
+    // ひとことの最初の文（「？」まで）。「、」で改行
+    document.getElementById('lead').textContent = (ja.top.lead.split('？')[0] + '？').replace('、', '、\n');
+    // 見本のアイス（テストケースの基本：40%溶けた。税 21.9／残業 8.5／通勤 10.0）
+    const melt = { tax: 21.9, cost: 0, overtime: 8.5, commute: 10.0, extra: 0 };
+    const svg = iceImageSvg(config.meltOrder.map((k) => ({ color: config.meltColors[k], value: melt[k] })), 0.596, 40);
+    document.getElementById('ice').src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    document.fonts.ready.then(() => document.body.setAttribute('data-ready', '1'));
+  </script>
+</body>
+</html>
